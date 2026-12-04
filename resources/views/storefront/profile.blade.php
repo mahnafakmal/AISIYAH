@@ -1,0 +1,37 @@
+@extends('layouts.app')
+
+@section('title', 'Profil Perusahaan')
+
+@section('content')
+    <section class="bg-emerald-50/70">
+        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
+            <p class="text-sm font-bold uppercase tracking-widest text-brand-700">Profil perusahaan</p>
+            <h1 class="mt-2 font-serif text-4xl font-bold text-slate-900">Berkarya dan berdaya bersama</h1>
+            <p class="mt-6 max-w-3xl text-lg leading-relaxed text-slate-700">PT Ekonomi Aisyiyah Hasanah Makmur (PT EAHM) merupakan badan usaha yang berada di bawah naungan Pimpinan Wilayah Aisyiyah (PWA) Jawa Tengah yang berlokasi di Semarang. PT EAHM berfokus pada pengembangan kemandirian ekonomi dan peningkatan kesejahteraan sosial di lingkungan Muhammadiyah dan 'Aisyiyah.</p>
+        </div>
+    </section>
+
+    <section class="mx-auto grid max-w-7xl gap-5 px-4 py-12 sm:px-6 md:grid-cols-3">
+        <article class="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
+            <h2 class="font-serif text-xl font-bold">Mendukung UMKM</h2>
+            <p class="mt-3 leading-relaxed text-slate-600">Membantu produk usaha lokal menjangkau pelanggan melalui katalog yang mudah diakses.</p>
+        </article>
+        <article class="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
+            <h2 class="font-serif text-xl font-bold">Produk pilihan</h2>
+            <p class="mt-3 leading-relaxed text-slate-600">Menyediakan produk skincare, makanan, dan kebersihan dari mitra usaha.</p>
+        </article>
+        <article class="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
+            <h2 class="font-serif text-xl font-bold">Pengelolaan wilayah</h2>
+            <p class="mt-3 leading-relaxed text-slate-600">Mendukung pencatatan stok dan penjualan melalui PIC Karesidenan.</p>
+        </article>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+        <div class="rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm sm:p-8">
+            <p class="text-sm font-bold uppercase tracking-widest text-brand-700">Lokasi</p>
+            <h2 class="mt-2 font-serif text-2xl font-bold text-slate-900">Alamat kantor</h2>
+            <address class="mt-4 max-w-2xl not-italic leading-relaxed text-slate-700">{{ $companyAddress }}</address>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query={{ rawurlencode($companyAddress) }}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex rounded-full bg-brand-700 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-800">Lihat di Google Maps</a>
+        </div>
+    </section>
+@endsection

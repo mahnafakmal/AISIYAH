@@ -28,7 +28,7 @@
                 <p class="text-sm font-bold uppercase tracking-[0.2em] text-emerald-200">Pemberdayaan ekonomi umat &amp; UMKM</p>
                 <h1 class="mt-4 font-serif text-4xl font-bold leading-tight sm:text-5xl">Produk pilihan, karya usaha lokal.</h1>
                 <p class="mt-5 max-w-xl leading-relaxed text-emerald-50/85">Temukan produk skincare, makanan, dan kebersihan dari mitra usaha yang dikurasi oleh PT Ekonomi Aisyiyah Hasanah Makmur.</p>
-                <a href="#produk" class="mt-8 inline-flex rounded-full bg-white px-6 py-3 font-semibold text-brand-900 hover:bg-emerald-50">Lihat kategori produk</a>
+                <a href="{{ route('storefront.products') }}" class="mt-8 inline-flex rounded-full bg-white px-6 py-3 font-semibold text-brand-900 hover:bg-emerald-50">Lihat kategori produk</a>
             </div>
             <div class="rounded-3xl border border-white/15 bg-white/10 p-8 shadow-xl backdrop-blur">
                 <p class="text-sm font-semibold text-emerald-200">Tumbuh bersama</p>
@@ -47,7 +47,7 @@
                         <h2 class="mt-2 font-serif text-3xl font-bold text-slate-900">Harga spesial untuk Anda</h2>
                         <p class="mt-2 text-slate-600">Diskon aktif langsung diterapkan saat Anda memesan.</p>
                     </div>
-                    <a href="#produk" class="rounded-full border border-amber-700 px-5 py-3 text-sm font-semibold text-amber-800 hover:bg-amber-100">Lihat semua produk</a>
+                    <a href="{{ route('storefront.products') }}" class="rounded-full border border-amber-700 px-5 py-3 text-sm font-semibold text-amber-800 hover:bg-amber-100">Lihat semua produk</a>
                 </div>
                 <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($promoProducts as $promoProduct)

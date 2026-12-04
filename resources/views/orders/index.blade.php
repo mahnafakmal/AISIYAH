@@ -16,7 +16,7 @@
                 </div>
             </a>
         @empty
-            <div class="rounded-2xl bg-white p-6 text-slate-600">Anda belum memiliki pesanan. <a href="{{ route('storefront') }}#produk" class="font-semibold text-brand-700 underline">Lihat katalog</a>.</div>
+            <div class="rounded-2xl bg-white p-6 text-slate-600">Anda belum memiliki pesanan. <a href="{{ route('storefront.products') }}" class="font-semibold text-brand-700 underline">Lihat katalog</a>.</div>
         @endforelse
     </section>
 @endsection

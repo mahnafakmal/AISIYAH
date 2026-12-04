@@ -21,10 +21,10 @@
                 </span>
             </a>
             <nav class="flex flex-wrap items-center gap-3 text-sm font-medium sm:gap-5">
-                <a href="{{ route('storefront') }}#profil" class="hover:text-brand-700">Profil</a>
-                <a href="{{ route('storefront') }}#sambutan" class="hover:text-brand-700">Sambutan</a>
-                <a href="{{ route('storefront') }}#produk" class="hover:text-brand-700">Produk</a>
-                <a href="{{ route('storefront') }}#pic" class="hover:text-brand-700">PIC Karesidenan</a>
+                <a href="{{ route('storefront.profile') }}" class="hover:text-brand-700">Profil</a>
+                <a href="{{ route('storefront.welcome') }}" class="hover:text-brand-700">Sambutan</a>
+                <a href="{{ route('storefront.products') }}" class="hover:text-brand-700">Produk</a>
+                <a href="{{ route('storefront.pic') }}" class="hover:text-brand-700">PIC Karesidenan</a>
                 @auth
                     @if (auth()->user()->role === 'customer')
                         <a href="{{ route('cart.index') }}" class="rounded-full border border-emerald-200 px-3 py-2 hover:bg-brand-50">Keranjang</a>
@@ -43,7 +43,6 @@
                     </form>
                 @else
                     <a href="{{ route('login') }}" class="hover:text-brand-700">Masuk</a>
-                    <a href="{{ route('register') }}" class="rounded-full bg-brand-700 px-4 py-2 text-white hover:bg-brand-800">Daftar</a>
                 @endauth
             </nav>
         </div>
@@ -100,6 +99,7 @@
                         <p class="text-emerald-100/60">Informasi PIC akan tampil setelah Admin menambahkan akun PIC.</p>
                     @endforelse
                 </div>
+                <a href="{{ route('storefront.pic') }}" class="mt-3 inline-block text-sm text-emerald-100 underline underline-offset-4">Lihat halaman PIC Karesidenan</a>
             </div>
         </div>
     </footer>

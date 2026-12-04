@@ -9,6 +9,10 @@ use App\Http\Controllers\StorefrontController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [StorefrontController::class, 'index'])->name('storefront');
+Route::get('/profil', [StorefrontController::class, 'profile'])->name('storefront.profile');
+Route::get('/sambutan', [StorefrontController::class, 'welcome'])->name('storefront.welcome');
+Route::get('/produk', [StorefrontController::class, 'products'])->name('storefront.products');
+Route::get('/pic-karesidenan', [StorefrontController::class, 'pic'])->name('storefront.pic');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

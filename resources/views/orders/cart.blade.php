@@ -36,7 +36,7 @@
                 </div>
             </article>
         @empty
-            <div class="rounded-2xl bg-white p-6 text-slate-600">Keranjang masih kosong. <a href="{{ route('storefront') }}#produk" class="font-semibold text-brand-700 underline">Pilih produk</a>.</div>
+            <div class="rounded-2xl bg-white p-6 text-slate-600">Keranjang masih kosong. <a href="{{ route('storefront.products') }}" class="font-semibold text-brand-700 underline">Pilih produk</a>.</div>
         @endforelse
 
         @if ($items->isNotEmpty())
