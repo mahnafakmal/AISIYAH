@@ -10,24 +10,26 @@ class AuthControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_registration_always_creates_a_customer_account(): void
+    public function test_login_page_does_not_offer_customer_registration(): void
     {
-        $response = $this->post(route('register.store'), [
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertSeeText('Masuk')
+            ->assertDontSeeText('Daftar')
+            ->assertDontSee('/register');
+    }
+
+    public function test_customer_registration_endpoints_are_unavailable(): void
+    {
+        $this->get('/register')->assertNotFound();
+        $this->post('/register', [
             'name' => 'Test Customer',
             'email' => 'customer@example.com',
-            'phone' => '08123456789',
             'password' => 'secure-password',
             'password_confirmation' => 'secure-password',
-            'role' => 'admin',
-            'region' => 'Jakarta',
-        ]);
+        ])->assertNotFound();
 
-        $customer = User::query()->where('email', 'customer@example.com')->firstOrFail();
-
-        $response->assertRedirect(route('storefront'));
-        $this->assertAuthenticatedAs($customer);
-        $this->assertSame('customer', $customer->role);
-        $this->assertNull($customer->region);
+        $this->assertDatabaseCount('users', 0);
     }
 
     public function test_login_redirects_a_regional_pic_to_their_dashboard(): void

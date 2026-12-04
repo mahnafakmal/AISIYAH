@@ -48,6 +48,14 @@
                                             <button class="text-red-700 underline" type="submit">Nonaktifkan</button>
                                         </form>
                                     @endif
+                                    @if ($product->order_items_count === 0)
+                                        <form method="POST" action="{{ route('admin.products.destroy', $product) }}" onsubmit="return confirm('Hapus produk ini secara permanen? Data stoknya juga akan dihapus.')">
+                                            @csrf @method('DELETE')
+                                            <button class="mt-2 text-red-700 underline" type="submit">Hapus permanen</button>
+                                        </form>
+                                    @else
+                                        <p class="mt-2 text-xs text-slate-500">Riwayat pesanan dipertahankan</p>
+                                    @endif
                                 </td>
                             </tr>
                         @empty

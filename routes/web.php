@@ -17,8 +17,6 @@ Route::get('/pic-karesidenan', [StorefrontController::class, 'pic'])->name('stor
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.store');
-    Route::get('/register', [AuthController::class, 'showRegistration'])->name('register');
-    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1')->name('register.store');
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
@@ -40,6 +38,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::post('/products', [AdminController::class, 'storeProduct'])->name('products.store');
     Route::put('/products/{product}', [AdminController::class, 'updateProduct'])->name('products.update');
     Route::delete('/products/{product}', [AdminController::class, 'archiveProduct'])->name('products.archive');
+    Route::delete('/products/{product}/permanent', [AdminController::class, 'destroyProduct'])->name('products.destroy');
     Route::post('/staff', [AdminController::class, 'storeStaff'])->name('staff.store');
     Route::put('/site-settings', [AdminController::class, 'updateSiteSettings'])->name('settings.update');
     Route::put('/promo-settings', [AdminController::class, 'updatePromotionSettings'])->name('promo-settings.update');

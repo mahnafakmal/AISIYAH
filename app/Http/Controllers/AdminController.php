@@ -22,7 +22,11 @@ class AdminController extends Controller
 {
     public function index(): View
     {
-        $products = Product::query()->withSum('inventories', 'quantity')->latest()->get();
+        $products = Product::query()
+            ->withSum('inventories', 'quantity')
+            ->withCount('orderItems')
+            ->latest()
+            ->get();
 
         return view('dashboard.admin', [
             'products' => $products,
@@ -196,6 +200,24 @@ class AdminController extends Controller
         $product->update(['is_active' => false]);
 
         return back()->with('status', 'Produk dinonaktifkan dan tidak lagi tampil di katalog.');
+    }
+
+    public function destroyProduct(Product $product): RedirectResponse
+    {
+        if ($product->orderItems()->exists()) {
+            return back()->withErrors([
+                'product' => 'Produk memiliki riwayat pesanan dan tidak dapat dihapus permanen. Nonaktifkan produk agar tidak tampil di katalog.',
+            ]);
+        }
+
+        $imagePath = $product->image_path;
+        $product->delete();
+
+        if ($imagePath !== null) {
+            Storage::disk('public')->delete($imagePath);
+        }
+
+        return back()->with('status', 'Produk berhasil dihapus permanen beserta data stoknya.');
     }
 
     public function storeStaff(Request $request): RedirectResponse

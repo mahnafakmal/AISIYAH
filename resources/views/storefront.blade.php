@@ -128,7 +128,7 @@
                     <a href="{{ route('cart.index') }}" class="rounded-full bg-brand-700 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-800">Keranjang ({{ array_sum(session('cart', [])) }})</a>
                 @endif
             @else
-                <a href="{{ route('register') }}" class="rounded-full border border-brand-700 px-5 py-3 text-sm font-semibold text-brand-800 hover:bg-brand-50">Daftar untuk berbelanja</a>
+                <a href="{{ route('login') }}" class="rounded-full border border-brand-700 px-5 py-3 text-sm font-semibold text-brand-800 hover:bg-brand-50">Masuk untuk berbelanja</a>
             @endauth
         </div>
 

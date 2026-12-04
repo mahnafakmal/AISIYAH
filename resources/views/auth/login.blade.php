@@ -24,7 +24,6 @@
                 </label>
                 <button type="submit" class="w-full rounded-xl bg-brand-700 px-5 py-3 font-semibold text-white hover:bg-brand-800">Masuk</button>
             </form>
-            <p class="mt-5 text-sm text-slate-600">Belum punya akun pelanggan? <a href="{{ route('register') }}" class="font-semibold text-brand-700 underline">Daftar</a></p>
         </div>
     </section>
 @endsection

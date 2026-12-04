@@ -19,7 +19,7 @@ class StorefrontPagesTest extends TestCase
             ->assertSee('href="'.route('storefront.welcome').'"', false)
             ->assertSee('href="'.route('storefront.products').'"', false)
             ->assertSee('href="'.route('storefront.pic').'"', false)
-            ->assertDontSee('<a href="'.route('register').'" class="rounded-full bg-brand-700 px-4 py-2 text-white hover:bg-brand-800">Daftar</a>', false);
+            ->assertDontSeeText('Daftar');
     }
 
     public function test_profile_has_its_own_page(): void
