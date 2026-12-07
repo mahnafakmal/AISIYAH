@@ -9,19 +9,11 @@
             <h1 class="mt-2 font-serif text-4xl font-bold text-slate-900">Salam hangat dari Bapak Dr. KH. Tafsir, M.Ag. &amp; Ibu Prof. Dr. Eny Winaryati, M.Pd.</h1>
             <div class="mt-7 grid grid-cols-2 gap-4">
                 <div class="text-center">
-                    @if ($tafsirPhoto)
-                        <img src="{{ $tafsirPhoto }}" alt="Foto Bapak Tafsir" class="h-52 w-full rounded-2xl object-cover">
-                    @else
-                        <div class="flex h-52 items-center justify-center rounded-2xl bg-emerald-100 font-serif text-6xl font-bold text-brand-700" aria-label="Foto Bapak Tafsir belum diunggah">T</div>
-                    @endif
+                    <img src="{{ $tafsirPhoto }}" alt="Foto Bapak Tafsir" class="h-72 w-full rounded-2xl bg-slate-50 object-contain">
                     <p class="mt-2 font-semibold">Dr. KH. Tafsir, M.Ag.</p>
                 </div>
                 <div class="text-center">
-                    @if ($enyPhoto)
-                        <img src="{{ $enyPhoto }}" alt="Foto Ibu Eny" class="h-52 w-full rounded-2xl object-cover">
-                    @else
-                        <div class="flex h-52 items-center justify-center rounded-2xl bg-emerald-100 font-serif text-6xl font-bold text-brand-700" aria-label="Foto Ibu Eny belum diunggah">E</div>
-                    @endif
+                    <img src="{{ $enyPhoto }}" alt="Foto Ibu Eny" class="h-72 w-full rounded-2xl bg-slate-50 object-contain">
                     <p class="mt-2 font-semibold">Prof. Dr. Eny Winaryati, M.Pd.</p>
                 </div>
             </div>

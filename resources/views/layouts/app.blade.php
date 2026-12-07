@@ -14,11 +14,7 @@
     <header class="border-b border-emerald-100 bg-white">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
             <a href="{{ route('storefront') }}" class="flex items-center gap-3">
-                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-700 font-serif text-lg font-bold text-white">EA</span>
-                <span>
-                    <span class="block font-serif text-sm font-bold text-slate-900 sm:text-base">PT Ekonomi Aisyiyah Hasanah Makmur</span>
-                    <span class="block text-xs font-semibold tracking-wide text-brand-700">Ekonomi umat &amp; UMKM</span>
-                </span>
+                <img src="{{ asset('images/logo-pt-eahm.png') }}" alt="PT Ekonomi Aisyiyah Hasanah Makmur" class="h-12 w-auto max-w-[min(60vw,320px)] object-contain">
             </a>
             <nav class="flex flex-wrap items-center gap-3 text-sm font-medium sm:gap-5">
                 <a href="{{ route('storefront.profile') }}" class="hover:text-brand-700">Profil</a>

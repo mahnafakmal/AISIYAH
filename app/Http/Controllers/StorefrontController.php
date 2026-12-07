@@ -89,13 +89,13 @@ class StorefrontController extends Controller
                 ->get(['id', 'name', 'region', 'phone']),
             'welcomeMessage' => $settings['welcome_message']
                 ?? 'Selamat datang di PT Ekonomi Aisyiyah Hasanah Makmur. Mari berkolaborasi memberdayakan produk lokal, memperkuat UMKM, dan menumbuhkan kemandirian ekonomi umat.',
-            'tafsirPhoto' => $this->publicImage($settings['tafsir_photo'] ?? null),
-            'enyPhoto' => $this->publicImage($settings['eny_photo'] ?? null),
+            'tafsirPhoto' => $this->publicImage($settings['tafsir_photo'] ?? null, 'images/pak-tafsir.jpg'),
+            'enyPhoto' => $this->publicImage($settings['eny_photo'] ?? null, 'images/ibu-eny.png'),
         ];
     }
 
-    private function publicImage(?string $path): ?string
+    private function publicImage(?string $path, string $fallback): string
     {
-        return $path === null ? null : Storage::disk('public')->url($path);
+        return filled($path) ? Storage::disk('public')->url($path) : asset($fallback);
     }
 }

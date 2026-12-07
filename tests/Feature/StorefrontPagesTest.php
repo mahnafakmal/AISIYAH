@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\Product;
+use App\Models\SiteSetting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class StorefrontPagesTest extends TestCase
@@ -15,10 +17,15 @@ class StorefrontPagesTest extends TestCase
     {
         $this->get(route('storefront'))
             ->assertOk()
+            ->assertSeeText('Produk pilihan, karya')
+            ->assertSee('src="'.asset('images/logo-pt-eahm.png').'"', false)
             ->assertSee('href="'.route('storefront.profile').'"', false)
             ->assertSee('href="'.route('storefront.welcome').'"', false)
             ->assertSee('href="'.route('storefront.products').'"', false)
             ->assertSee('href="'.route('storefront.pic').'"', false)
+            ->assertDontSeeText('Produk berdasarkan kategori')
+            ->assertDontSeeText('Profil perusahaan')
+            ->assertDontSeeText('Promo pilihan')
             ->assertDontSeeText('Daftar');
     }
 
@@ -28,6 +35,9 @@ class StorefrontPagesTest extends TestCase
             ->assertOk()
             ->assertSeeText('Profil perusahaan')
             ->assertSeeText('Berkarya dan berdaya bersama')
+            ->assertSeeText('Pimpinan PT EAHM')
+            ->assertSee('src="'.asset('images/pak-tafsir.jpg').'"', false)
+            ->assertSee('src="'.asset('images/ibu-eny.png').'"', false)
             ->assertSeeText('Jl. Singosari Raya No. 33, Pleburan, Semarang Selatan, Kota Semarang, Jawa Tengah')
             ->assertSee('https://www.google.com/maps/search/?api=1&amp;query=Jl.%20Singosari%20Raya', false)
             ->assertSeeText('Lihat di Google Maps');
@@ -38,7 +48,22 @@ class StorefrontPagesTest extends TestCase
         $this->get(route('storefront.welcome'))
             ->assertOk()
             ->assertSeeText('Salam hangat dari Bapak')
-            ->assertSeeText('Mari berkolaborasi memberdayakan produk lokal');
+            ->assertSeeText('Mari berkolaborasi memberdayakan produk lokal')
+            ->assertSee('src="'.asset('images/pak-tafsir.jpg').'"', false)
+            ->assertSee('src="'.asset('images/ibu-eny.png').'"', false);
+    }
+
+    public function test_welcome_prefers_admin_uploaded_photos_to_default_photos(): void
+    {
+        SiteSetting::query()->create([
+            'key' => 'tafsir_photo',
+            'value' => 'leadership/custom-tafsir.jpg',
+        ]);
+
+        $this->get(route('storefront.welcome'))
+            ->assertOk()
+            ->assertSee('src="'.Storage::disk('public')->url('leadership/custom-tafsir.jpg').'"', false)
+            ->assertSee('src="'.asset('images/ibu-eny.png').'"', false);
     }
 
     public function test_products_have_their_own_page_and_remain_grouped_by_category(): void

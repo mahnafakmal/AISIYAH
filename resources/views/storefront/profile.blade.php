@@ -11,9 +11,23 @@
         </div>
     </section>
 
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <h2 class="font-serif text-3xl font-bold text-slate-900">Pimpinan PT EAHM</h2>
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+            <article class="rounded-3xl border border-emerald-100 bg-white p-5 text-center shadow-sm">
+                <img src="{{ $tafsirPhoto }}" alt="Foto Bapak Tafsir" class="h-80 w-full rounded-2xl bg-slate-50 object-contain">
+                <h3 class="mt-4 font-semibold text-slate-900">Dr. KH. Tafsir, M.Ag.</h3>
+            </article>
+            <article class="rounded-3xl border border-emerald-100 bg-white p-5 text-center shadow-sm">
+                <img src="{{ $enyPhoto }}" alt="Foto Ibu Eny" class="h-80 w-full rounded-2xl bg-slate-50 object-contain">
+                <h3 class="mt-4 font-semibold text-slate-900">Prof. Dr. Eny Winaryati, M.Pd.</h3>
+            </article>
+        </div>
+    </section>
+
     <section class="mx-auto grid max-w-7xl gap-5 px-4 py-12 sm:px-6 md:grid-cols-3">
         <article class="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
-            <h2 class="font-serif text-xl font-bold">Mendukung UMKM</h2>
+            <h2 class="font-serif text-xl font-bold">Mendukung Mitratolo</h2>
             <p class="mt-3 leading-relaxed text-slate-600">Membantu produk usaha lokal menjangkau pelanggan melalui katalog yang mudah diakses.</p>
         </article>
         <article class="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm">
