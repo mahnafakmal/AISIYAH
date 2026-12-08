@@ -53,9 +53,6 @@ class StorefrontController extends Controller
         return view('storefront.products', $this->sharedData() + [
             'categories' => Product::CATEGORIES,
             'productsByCategory' => $activeProducts->groupBy('category'),
-            'promoProducts' => $activeProducts
-                ->filter(fn (Product $product): bool => $product->isPromoActive())
-                ->values(),
         ]);
     }
 

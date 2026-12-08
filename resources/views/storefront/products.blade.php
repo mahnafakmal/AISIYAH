@@ -38,25 +38,6 @@
             @endauth
         </div>
 
-        @if ($promoProducts->isNotEmpty())
-            <section class="mt-10 rounded-3xl bg-amber-50 p-6 sm:p-8">
-                <p class="text-sm font-bold uppercase tracking-widest text-amber-700">Promo pilihan</p>
-                <h2 class="mt-2 font-serif text-2xl font-bold text-slate-900">Harga spesial untuk Anda</h2>
-                <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($promoProducts as $product)
-                        <article class="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm">
-                            <span class="rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-700">Diskon {{ $product->activeDiscountPercent() }}%</span>
-                            <h3 class="mt-3 font-semibold text-slate-900">{{ $product->name }}</h3>
-                            <div class="mt-3 flex flex-wrap items-baseline gap-2">
-                                <p class="text-xl font-bold text-red-700">Rp {{ number_format($product->currentPrice(), 0, ',', '.') }}</p>
-                                <p class="text-sm text-slate-500 line-through">Rp {{ number_format($product->price, 0, ',', '.') }}</p>
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
-            </section>
-        @endif
-
         <div class="mt-10 space-y-12">
             @foreach ($categories as $category => $label)
                 <section aria-label="{{ $label }}">

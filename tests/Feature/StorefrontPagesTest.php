@@ -99,6 +99,26 @@ class StorefrontPagesTest extends TestCase
             ->assertSeeText('Sabun UMKM');
     }
 
+    public function test_promoted_product_appears_only_once_in_the_catalog(): void
+    {
+        Product::create([
+            'name' => 'Sabun Promo',
+            'category' => 'kebersihan',
+            'description' => 'Produk kebersihan lokal',
+            'price' => 15000,
+            'discount_percent' => 10,
+            'is_active' => true,
+        ]);
+
+        $response = $this->get(route('storefront.products'));
+
+        $response->assertOk()
+            ->assertSeeText('Sabun Promo')
+            ->assertSeeText('-10%');
+
+        $this->assertSame(1, preg_match_all('/<h3\b[^>]*>\s*Sabun Promo\s*<\/h3>/', $response->getContent()));
+    }
+
     public function test_regional_contacts_have_their_own_page(): void
     {
         User::factory()->create([
