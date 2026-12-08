@@ -46,6 +46,10 @@
             <h2 class="mt-2 font-serif text-2xl font-bold text-slate-900">Alamat kantor</h2>
             <address class="mt-4 max-w-2xl not-italic leading-relaxed text-slate-700">{{ $companyAddress }}</address>
             <a href="https://www.google.com/maps/search/?api=1&amp;query={{ rawurlencode($companyAddress) }}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex rounded-full bg-brand-700 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-800">Lihat di Google Maps</a>
+            <div class="mt-8 border-t border-emerald-100 pt-6">
+                <p class="text-sm font-bold uppercase tracking-widest text-brand-700">Kontak email</p>
+                <a href="mailto:eahm.official@gmail.com" class="mt-2 inline-block font-semibold text-brand-800 underline underline-offset-4 hover:text-brand-700">eahm.official@gmail.com</a>
+            </div>
         </div>
     </section>
 @endsection

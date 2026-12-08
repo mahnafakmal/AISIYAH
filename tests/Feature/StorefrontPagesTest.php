@@ -43,6 +43,14 @@ class StorefrontPagesTest extends TestCase
             ->assertSeeText('Lihat di Google Maps');
     }
 
+    public function test_profile_shows_clickable_contact_email(): void
+    {
+        $this->get(route('storefront.profile'))
+            ->assertOk()
+            ->assertSeeText('eahm.official@gmail.com')
+            ->assertSee('href="mailto:eahm.official@gmail.com"', false);
+    }
+
     public function test_welcome_has_its_own_page_and_shows_the_configured_message(): void
     {
         $this->get(route('storefront.welcome'))
