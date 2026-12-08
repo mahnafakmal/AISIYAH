@@ -38,6 +38,12 @@ class StorefrontPagesTest extends TestCase
             ->assertSeeText('Pimpinan PT EAHM')
             ->assertSee('src="'.asset('images/pak-tafsir.jpg').'"', false)
             ->assertSee('src="'.asset('images/ibu-eny.png').'"', false)
+            ->assertSeeText('Produk dan Program Unggulan')
+            ->assertSeeText('Biskuit dan Wafer Cahaya')
+            ->assertSeeText('Natus Skincare')
+            ->assertSeeText('Moisturizer')
+            ->assertSeeText('Resik Cahaya')
+            ->assertSeeText('Pembersih Lantai Apple (600 ml)')
             ->assertSeeText('Jl. Singosari Raya No. 33, Pleburan, Semarang Selatan, Kota Semarang, Jawa Tengah')
             ->assertSee('https://www.google.com/maps/search/?api=1&amp;query=Jl.%20Singosari%20Raya', false)
             ->assertSeeText('Lihat di Google Maps');
