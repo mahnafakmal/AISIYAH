@@ -12,33 +12,41 @@
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800">
     <header class="border-b border-brand-950/80 bg-linear-to-r from-brand-950 via-brand-900 to-brand-950 shadow-[0_8px_24px_rgba(12,36,24,0.12)]">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
             <a href="{{ route('storefront') }}" class="flex items-center gap-3 rounded-xl border border-white/70 bg-white px-2 py-1 shadow-sm">
                 <img src="{{ asset('images/logo-pt-eahm.png') }}" alt="PT Ekonomi Aisyiyah Hasanah Makmur" class="h-12 w-auto max-w-[min(60vw,320px)] object-contain">
             </a>
-            <nav class="flex flex-wrap items-center gap-3 text-sm font-medium text-emerald-50 sm:gap-5">
-                <a href="{{ route('storefront.profile') }}" class="rounded-full px-1 py-2 transition-colors hover:text-white hover:underline hover:decoration-emerald-300 hover:underline-offset-8">Profil</a>
-                <a href="{{ route('storefront.welcome') }}" class="rounded-full px-1 py-2 transition-colors hover:text-white hover:underline hover:decoration-emerald-300 hover:underline-offset-8">Sambutan</a>
-                <a href="{{ route('storefront.products') }}" class="rounded-full px-1 py-2 transition-colors hover:text-white hover:underline hover:decoration-emerald-300 hover:underline-offset-8">Produk</a>
-                <a href="{{ route('storefront.pic') }}" class="rounded-full px-1 py-2 transition-colors hover:text-white hover:underline hover:decoration-emerald-300 hover:underline-offset-8">PIC Karesidenan</a>
+            <button type="button" data-navigation-toggle aria-controls="primary-navigation" aria-expanded="false" aria-label="Buka menu navigasi" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/30 text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white xl:hidden">
+                <svg data-menu-icon-open xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+                <svg data-menu-icon-close xmlns="http://www.w3.org/2000/svg" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18" />
+                </svg>
+            </button>
+            <nav id="primary-navigation" aria-label="Navigasi utama" class="hidden w-full flex-col gap-1 border-t border-white/15 pt-3 text-sm font-medium text-emerald-50 xl:flex xl:w-auto xl:flex-row xl:flex-wrap xl:items-center xl:gap-3 xl:border-0 xl:pt-0">
+                <a href="{{ route('storefront.profile') }}" class="rounded-xl px-3 py-2.5 transition-colors hover:bg-white/10 hover:text-white xl:rounded-full xl:px-2">Profil</a>
+                <a href="{{ route('storefront.welcome') }}" class="rounded-xl px-3 py-2.5 transition-colors hover:bg-white/10 hover:text-white xl:rounded-full xl:px-2">Sambutan</a>
+                <a href="{{ route('storefront.products') }}" class="rounded-xl px-3 py-2.5 transition-colors hover:bg-white/10 hover:text-white xl:rounded-full xl:px-2">Produk</a>
+                <a href="{{ route('storefront.pic') }}" class="rounded-xl px-3 py-2.5 transition-colors hover:bg-white/10 hover:text-white xl:rounded-full xl:px-2">PIC Karesidenan</a>
                 @auth
                     @if (auth()->user()->role === 'customer')
-                        <a href="{{ route('cart.index') }}" class="rounded-full border border-white/40 px-3 py-2 hover:bg-brand-800">Keranjang</a>
-                        <a href="{{ route('orders.index') }}" class="hover:text-emerald-100">Pesanan</a>
+                        <a href="{{ route('cart.index') }}" class="rounded-xl border border-white/25 px-3 py-2.5 hover:bg-white/10 xl:rounded-full">Keranjang</a>
+                        <a href="{{ route('orders.index') }}" class="rounded-xl px-3 py-2.5 hover:bg-white/10 hover:text-emerald-100 xl:rounded-full xl:px-2">Pesanan</a>
                     @elseif (auth()->user()->role === 'admin')
-                        <a href="{{ route('admin.dashboard') }}" class="hover:text-emerald-100">Dashboard Admin</a>
+                        <a href="{{ route('admin.dashboard') }}" class="rounded-xl px-3 py-2.5 hover:bg-white/10 hover:text-emerald-100 xl:rounded-full xl:px-2">Dashboard Admin</a>
                     @elseif (auth()->user()->role === 'pic')
-                        <a href="{{ route('pic.dashboard') }}" class="hover:text-emerald-100">Dashboard PIC</a>
+                        <a href="{{ route('pic.dashboard') }}" class="rounded-xl px-3 py-2.5 hover:bg-white/10 hover:text-emerald-100 xl:rounded-full xl:px-2">Dashboard PIC</a>
                     @else
-                        <a href="{{ route('pimpinan.dashboard') }}" class="hover:text-emerald-100">Dashboard Pimpinan</a>
+                        <a href="{{ route('pimpinan.dashboard') }}" class="rounded-xl px-3 py-2.5 hover:bg-white/10 hover:text-emerald-100 xl:rounded-full xl:px-2">Dashboard Pimpinan</a>
                     @endif
-                    <span class="hidden text-white/90 md:inline">{{ auth()->user()->name }}</span>
-                    <form method="POST" action="{{ route('logout') }}">
+                    <span class="px-3 py-2 text-white/90 xl:px-1">{{ auth()->user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}" class="px-3 py-1 xl:px-0">
                         @csrf
-                        <button class="rounded-full bg-white px-3 py-2 text-brand-800 hover:bg-emerald-50" type="submit">Keluar</button>
+                        <button class="w-full rounded-full bg-white px-4 py-2.5 text-left font-semibold text-brand-800 hover:bg-emerald-50 xl:w-auto xl:text-center" type="submit">Keluar</button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="hover:text-emerald-100">Masuk</a>
+                    <a href="{{ route('login') }}" class="rounded-full bg-white px-4 py-2.5 text-center font-semibold text-brand-900 transition-colors hover:bg-emerald-100">Masuk</a>
                 @endauth
             </nav>
         </div>
