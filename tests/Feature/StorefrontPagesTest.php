@@ -92,11 +92,61 @@ class StorefrontPagesTest extends TestCase
 
         $this->get(route('storefront.products'))
             ->assertOk()
-            ->assertSeeText('Produk berdasarkan kategori')
+            ->assertSeeText('Produk pilihan UMKM')
             ->assertSeeText('Skincare')
             ->assertSeeText('Makanan')
             ->assertSeeText('Kebersihan')
+            ->assertSee('href="#kebersihan"', false)
+            ->assertDontSee('href="'.route('storefront.products').'#kebersihan"', false)
+            ->assertSee('id="kebersihan"', false)
             ->assertSeeText('Sabun UMKM');
+    }
+
+    public function test_food_gallery_displays_cahaya_photos_without_an_empty_category_message(): void
+    {
+        $this->get(route('storefront.products'))
+            ->assertOk()
+            ->assertSeeText('Galeri Biskuit dan Wafer Cahaya')
+            ->assertSeeText('Wafer Cahaya Cokelat & Vanila')
+            ->assertSeeText('Wafer Cahaya Vanila')
+            ->assertSeeText('Biskuit Cahaya Assorted')
+            ->assertSeeText('0 produk')
+            ->assertSee('class="aspect-[3/2] overflow-hidden bg-slate-100"', false)
+            ->assertSee('src="'.asset('images/products/cahaya-wafer-chocolate-vanilla.jpeg').'"', false)
+            ->assertSee('src="'.asset('images/products/cahaya-wafer-vanilla.jpeg').'"', false)
+            ->assertSee('src="'.asset('images/products/cahaya-assorted-biscuit.jpeg').'"', false)
+            ->assertDontSee('@if (isset($productGalleries[$category]))', false)
+            ->assertDontSeeText('Produk kategori Makanan belum tersedia.');
+    }
+
+    public function test_hygiene_gallery_displays_the_provided_photos_without_prices_or_order_actions(): void
+    {
+        $this->get(route('storefront.products'))
+            ->assertOk()
+            ->assertSeeText('Galeri Resik Cahaya')
+            ->assertSeeText('Resik Cahaya Pencuci Piring Ekstrak Jeruk Nipis')
+            ->assertSeeText('Resik Cahaya Pembersih Lantai Apple 600 ml')
+            ->assertSeeText('Resik Cahaya Deterjen Pakaian')
+            ->assertSeeText('Harga belum tersedia')
+            ->assertSee('src="'.asset('images/products/resik-cahaya-pencuci-piring.jpg').'"', false)
+            ->assertSee('src="'.asset('images/products/resik-cahaya-pembersih-lantai-apple.jpg').'"', false)
+            ->assertSee('src="'.asset('images/products/resik-cahaya-deterjen-pakaian.jpg').'"', false)
+            ->assertDontSee('action="'.route('cart.items.store').'"', false);
+    }
+
+    public function test_skincare_gallery_displays_the_provided_photos_without_prices_or_order_actions(): void
+    {
+        $this->get(route('storefront.products'))
+            ->assertOk()
+            ->assertSeeText('Galeri Natus Skincare')
+            ->assertSeeText('Natus Skinifying Facial Cleanser')
+            ->assertSeeText('Natus Care Moisturizer')
+            ->assertSeeText('Natus Sun Protect')
+            ->assertSeeText('Harga belum tersedia')
+            ->assertSee('src="'.asset('images/products/natus-facial-cleanser.jpg').'"', false)
+            ->assertSee('src="'.asset('images/products/natus-care-moisturizer.jpg').'"', false)
+            ->assertSee('src="'.asset('images/products/natus-sun-protect.jpg').'"', false)
+            ->assertDontSee('action="'.route('cart.items.store').'"', false);
     }
 
     public function test_promoted_product_appears_only_once_in_the_catalog(): void

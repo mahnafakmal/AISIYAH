@@ -49,4 +49,21 @@ class AuthControllerTest extends TestCase
         $response->assertRedirect(route('pic.dashboard'));
         $this->assertAuthenticatedAs($pic);
     }
+
+    public function test_login_redirects_an_admin_to_their_dashboard(): void
+    {
+        $admin = User::factory()->create([
+            'email' => 'admin@example.com',
+            'password' => 'secure-password',
+            'role' => 'admin',
+        ]);
+
+        $response = $this->post(route('login.store'), [
+            'email' => $admin->email,
+            'password' => 'secure-password',
+        ]);
+
+        $response->assertRedirect(route('admin.dashboard'));
+        $this->assertAuthenticatedAs($admin);
+    }
 }

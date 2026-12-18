@@ -189,12 +189,16 @@
         <section id="sambutan" class="rounded-3xl bg-white p-6 shadow-sm sm:p-8">
             <h2 class="font-serif text-2xl font-bold">Foto dan sambutan</h2>
             <p class="mt-2 text-sm text-slate-600">Unggah foto asli Bapak Tafsir dan Ibu Eny serta perbarui teks sambutan untuk halaman pertama.</p>
+            @php
+                /** @var \Illuminate\Filesystem\FilesystemAdapter $publicStorage */
+                $publicStorage = \Illuminate\Support\Facades\Storage::disk('public');
+            @endphp
             <form method="POST" action="{{ route('admin.settings.update') }}" enctype="multipart/form-data" class="mt-5 space-y-4">
                 @csrf @method('PUT')
                 <div><label for="welcome-message" class="mb-1 block text-sm font-semibold">Teks sambutan</label><textarea id="welcome-message" name="welcome_message" rows="4" required maxlength="3000" class="w-full rounded-xl border border-slate-300 px-4 py-3">{{ $siteSettings->get('welcome_message') ?? 'Selamat datang di PT Ekonomi Aisyiyah Hasanah Makmur. Mari berkolaborasi memberdayakan produk lokal, memperkuat UMKM, dan menumbuhkan kemandirian ekonomi umat.' }}</textarea></div>
                 <div class="grid gap-4 sm:grid-cols-2">
-                    <div><label for="tafsir-photo" class="mb-1 block text-sm font-semibold">Foto Bapak Tafsir</label><input id="tafsir-photo" name="tafsir_photo" type="file" accept=".jpg,.jpeg,.png,.webp" class="w-full rounded-xl border border-slate-300 px-4 py-2.5">@if ($siteSettings->get('tafsir_photo'))<img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($siteSettings->get('tafsir_photo')) }}" alt="Foto Bapak Tafsir" class="mt-3 h-28 rounded-xl object-cover">@endif</div>
-                    <div><label for="eny-photo" class="mb-1 block text-sm font-semibold">Foto Ibu Eny</label><input id="eny-photo" name="eny_photo" type="file" accept=".jpg,.jpeg,.png,.webp" class="w-full rounded-xl border border-slate-300 px-4 py-2.5">@if ($siteSettings->get('eny_photo'))<img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($siteSettings->get('eny_photo')) }}" alt="Foto Ibu Eny" class="mt-3 h-28 rounded-xl object-cover">@endif</div>
+                    <div><label for="tafsir-photo" class="mb-1 block text-sm font-semibold">Foto Bapak Tafsir</label><input id="tafsir-photo" name="tafsir_photo" type="file" accept=".jpg,.jpeg,.png,.webp" class="w-full rounded-xl border border-slate-300 px-4 py-2.5">@if ($siteSettings->get('tafsir_photo'))<img src="{{ $publicStorage->url($siteSettings->get('tafsir_photo')) }}" alt="Foto Bapak Tafsir" class="mt-3 h-28 rounded-xl object-cover">@endif</div>
+                    <div><label for="eny-photo" class="mb-1 block text-sm font-semibold">Foto Ibu Eny</label><input id="eny-photo" name="eny_photo" type="file" accept=".jpg,.jpeg,.png,.webp" class="w-full rounded-xl border border-slate-300 px-4 py-2.5">@if ($siteSettings->get('eny_photo'))<img src="{{ $publicStorage->url($siteSettings->get('eny_photo')) }}" alt="Foto Ibu Eny" class="mt-3 h-28 rounded-xl object-cover">@endif</div>
                 </div>
                 <button class="rounded-xl bg-brand-700 px-5 py-3 font-semibold text-white hover:bg-brand-800" type="submit">Simpan sambutan</button>
             </form>

@@ -53,6 +53,71 @@ class StorefrontController extends Controller
         return view('storefront.products', $this->sharedData() + [
             'categories' => Product::CATEGORIES,
             'productsByCategory' => $activeProducts->groupBy('category'),
+            'productGalleries' => [
+                'makanan' => [
+                    'title' => 'Galeri Biskuit dan Wafer Cahaya',
+                    'brand' => 'Biskuit dan Wafer Cahaya',
+                    'items' => [
+                        [
+                            'name' => 'Wafer Cahaya Cokelat & Vanila',
+                            'description' => 'Wafer renyah dengan paduan rasa cokelat dan vanila.',
+                            'image' => 'images/products/cahaya-wafer-chocolate-vanilla.jpeg',
+                        ],
+                        [
+                            'name' => 'Wafer Cahaya Vanila',
+                            'description' => 'Wafer Cahaya dengan rasa krim vanila.',
+                            'image' => 'images/products/cahaya-wafer-vanilla.jpeg',
+                        ],
+                        [
+                            'name' => 'Biskuit Cahaya Assorted',
+                            'description' => 'Biskuit Cahaya dengan pilihan rasa dalam satu kemasan.',
+                            'image' => 'images/products/cahaya-assorted-biscuit.jpeg',
+                        ],
+                    ],
+                ],
+                'skincare' => [
+                    'title' => 'Galeri Natus Skincare',
+                    'brand' => 'Natus Skincare',
+                    'items' => [
+                        [
+                            'name' => 'Natus Skinifying Facial Cleanser',
+                            'description' => 'Facial cleanser Natus untuk membersihkan wajah.',
+                            'image' => 'images/products/natus-facial-cleanser.jpg',
+                        ],
+                        [
+                            'name' => 'Natus Care Moisturizer',
+                            'description' => 'Care moisturizer Natus untuk perawatan wajah.',
+                            'image' => 'images/products/natus-care-moisturizer.jpg',
+                        ],
+                        [
+                            'name' => 'Natus Sun Protect',
+                            'description' => 'Sun protect Natus untuk perlindungan kulit dari paparan matahari.',
+                            'image' => 'images/products/natus-sun-protect.jpg',
+                        ],
+                    ],
+                ],
+                'kebersihan' => [
+                    'title' => 'Galeri Resik Cahaya',
+                    'brand' => 'Resik Cahaya',
+                    'items' => [
+                        [
+                            'name' => 'Resik Cahaya Pencuci Piring Ekstrak Jeruk Nipis',
+                            'description' => 'Pencuci piring dengan ekstrak jeruk nipis.',
+                            'image' => 'images/products/resik-cahaya-pencuci-piring.jpg',
+                        ],
+                        [
+                            'name' => 'Resik Cahaya Pembersih Lantai Apple 600 ml',
+                            'description' => 'Pembersih lantai aroma Apple dalam kemasan 600 ml.',
+                            'image' => 'images/products/resik-cahaya-pembersih-lantai-apple.jpg',
+                        ],
+                        [
+                            'name' => 'Resik Cahaya Deterjen Pakaian',
+                            'description' => 'Deterjen pakaian Resik Cahaya.',
+                            'image' => 'images/products/resik-cahaya-deterjen-pakaian.jpg',
+                        ],
+                    ],
+                ],
+            ],
         ]);
     }
 
