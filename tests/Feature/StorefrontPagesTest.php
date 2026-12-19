@@ -105,6 +105,32 @@ class StorefrontPagesTest extends TestCase
             ->assertSeeText('Sabun UMKM');
     }
 
+    public function test_empty_gallery_categories_render_the_empty_category_message(): void
+    {
+        $this->get(route('storefront.products'))
+            ->assertOk()
+            ->assertSeeText('Produk kategori Makanan belum tersedia.')
+            ->assertSeeText('Produk kategori Kebersihan belum tersedia.');
+    }
+
+    public function test_dynamic_product_images_match_the_three_to_two_reference_photo_ratio(): void
+    {
+        Product::create([
+            'name' => 'Sabun UMKM',
+            'category' => 'kebersihan',
+            'description' => 'Produk kebersihan lokal',
+            'price' => 15000,
+            'is_active' => true,
+        ]);
+
+        $this->get(route('storefront.products'))
+            ->assertOk()
+            ->assertSee('class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"', false)
+            ->assertSee('class="relative aspect-[3/2] overflow-hidden bg-slate-100"', false)
+            ->assertSee('class="flex min-h-[280px] flex-col p-5 sm:p-6"', false)
+            ->assertSeeText('Sabun UMKM');
+    }
+
     public function test_food_gallery_displays_cahaya_photos_without_an_empty_category_message(): void
     {
         $this->get(route('storefront.products'))
@@ -137,19 +163,23 @@ class StorefrontPagesTest extends TestCase
             ->assertDontSee('action="'.route('cart.items.store').'"', false);
     }
 
-    public function test_skincare_gallery_displays_the_provided_photos_without_prices_or_order_actions(): void
+    public function test_removed_natus_gallery_cards_do_not_hide_database_products(): void
     {
+        $product = Product::create([
+            'name' => 'Produk Skincare Database',
+            'category' => 'skincare',
+            'description' => 'Produk skincare yang tersimpan di database',
+            'price' => 25000,
+            'is_active' => true,
+        ]);
+
         $this->get(route('storefront.products'))
             ->assertOk()
-            ->assertSeeText('Galeri Natus Skincare')
-            ->assertSeeText('Natus Skinifying Facial Cleanser')
-            ->assertSeeText('Natus Care Moisturizer')
-            ->assertSeeText('Natus Sun Protect')
-            ->assertSeeText('Harga belum tersedia')
-            ->assertSee('src="'.asset('images/products/natus-facial-cleanser.jpg').'"', false)
-            ->assertSee('src="'.asset('images/products/natus-care-moisturizer.jpg').'"', false)
-            ->assertSee('src="'.asset('images/products/natus-sun-protect.jpg').'"', false)
-            ->assertDontSee('action="'.route('cart.items.store').'"', false);
+            ->assertDontSeeText('Galeri Natus Skincare')
+            ->assertDontSeeText('Natus Skinifying Facial Cleanser')
+            ->assertDontSeeText('Natus Care Moisturizer')
+            ->assertDontSeeText('Natus Sun Protect')
+            ->assertSeeText($product->name);
     }
 
     public function test_promoted_product_appears_only_once_in_the_catalog(): void
