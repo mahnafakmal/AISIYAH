@@ -15,6 +15,7 @@
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
             <a href="{{ route('storefront') }}" class="flex items-center gap-3 rounded-xl border border-white/70 bg-white px-2 py-1 shadow-sm">
                 <img src="{{ asset('images/logo-pt-eahm.png') }}" alt="PT Ekonomi Aisyiyah Hasanah Makmur" class="h-12 w-auto max-w-[min(60vw,320px)] object-contain">
+                <img src="{{ asset('images/logo-muhammadiyah.png') }}" alt="Muhammadiyah" class="h-10 w-10 shrink-0 object-contain">
             </a>
             <nav class="flex flex-wrap items-center gap-3 text-sm font-medium text-emerald-50 sm:gap-5">
                 <a href="{{ route('storefront.profile') }}" class="rounded-full px-1 py-2 transition-colors hover:text-white hover:underline hover:decoration-emerald-300 hover:underline-offset-8">Profil</a>

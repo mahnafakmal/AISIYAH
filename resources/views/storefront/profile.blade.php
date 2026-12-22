@@ -11,17 +11,20 @@
         </div>
     </section>
 
-    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <h2 class="font-serif text-3xl font-bold text-slate-900">Pimpinan PT Ekonomi Aisyiyah Hasanah Makmur</h2>
-        <div class="mt-6 grid gap-6 md:grid-cols-2">
-            <article class="rounded-3xl border border-emerald-100 bg-white p-5 text-center shadow-sm">
-                <img src="{{ $tafsirPhoto }}" alt="Foto Bapak Tafsir" class="h-80 w-full rounded-2xl bg-slate-50 object-contain">
-                <h3 class="mt-4 font-semibold text-slate-900">Dr. KH. Tafsir, M.Ag.</h3>
-            </article>
-            <article class="rounded-3xl border border-emerald-100 bg-white p-5 text-center shadow-sm">
-                <img src="{{ $enyPhoto }}" alt="Foto Ibu Eny" class="h-80 w-full rounded-2xl bg-slate-50 object-contain">
-                <h3 class="mt-4 font-semibold text-slate-900">Prof. Dr. Eny Winaryati, M.Pd.</h3>
-            </article>
+    <section class="relative isolate overflow-hidden bg-white">
+        <img src="{{ asset('images/logo-muhammadiyah.png') }}" alt="" aria-hidden="true" class="pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 object-contain opacity-20 sm:h-[30rem] sm:w-[30rem]">
+        <div class="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6">
+            <h2 class="font-serif text-3xl font-bold text-slate-900">Pimpinan PT Ekonomi Aisyiyah Hasanah Makmur</h2>
+            <div class="mt-6 grid gap-6 md:grid-cols-2">
+                <article class="rounded-3xl border border-emerald-100 bg-white p-5 text-center shadow-sm">
+                    <img src="{{ $tafsirPhoto }}" alt="Foto Bapak Tafsir" class="h-80 w-full rounded-2xl bg-slate-50 object-contain">
+                    <h3 class="mt-4 font-semibold text-slate-900">Dr. KH. Tafsir, M.Ag.</h3>
+                </article>
+                <article class="rounded-3xl border border-emerald-100 bg-white p-5 text-center shadow-sm">
+                    <img src="{{ $enyPhoto }}" alt="Foto Ibu Eny" class="h-80 w-full rounded-2xl bg-slate-50 object-contain">
+                    <h3 class="mt-4 font-semibold text-slate-900">Prof. Dr. Eny Winaryati, M.Pd.</h3>
+                </article>
+            </div>
         </div>
     </section>
 
