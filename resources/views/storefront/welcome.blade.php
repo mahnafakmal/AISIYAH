@@ -9,11 +9,11 @@
             <h1 class="mt-2 font-serif text-4xl font-bold text-slate-900">Salam hangat dari Bapak Dr. KH. Tafsir, M.Ag. &amp; Ibu Prof. Dr. Eny Winaryati, M.Pd.</h1>
             <div class="mt-7 grid grid-cols-2 gap-4">
                 <div class="text-center">
-                    <img src="{{ $tafsirPhoto }}" alt="Foto Bapak Tafsir" class="h-72 w-full rounded-2xl bg-slate-50 object-contain">
+                    <img src="{{ $tafsirPhoto }}" alt="Foto Bapak Tafsir" class="h-72 w-full rounded-2xl bg-transparent object-contain">
                     <p class="mt-2 font-semibold">Dr. KH. Tafsir, M.Ag.</p>
                 </div>
                 <div class="text-center">
-                    <img src="{{ $enyPhoto }}" alt="Foto Ibu Eny" class="h-72 w-full rounded-2xl bg-slate-50 object-contain">
+                    <img src="{{ $enyPhoto }}" alt="Foto Ibu Eny" class="h-72 w-full rounded-2xl bg-transparent object-contain">
                     <p class="mt-2 font-semibold">Prof. Dr. Eny Winaryati, M.Pd.</p>
                 </div>
             </div>
